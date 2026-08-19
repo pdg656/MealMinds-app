@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 st.set_page_config(
@@ -20,10 +19,10 @@ st.markdown(
     }
 
     .block-container {
-    max-width: 1150px;
-    padding-top: 4rem;
-    padding-bottom: 3rem;
-}
+        max-width: 1150px;
+        padding-top: 4rem;
+        padding-bottom: 3rem;
+    }
 
     [data-testid="stSidebarNav"] {
         display: none !important;
@@ -148,11 +147,11 @@ st.markdown(
 )
 
 # ============================================================
-# SIDEBAR
+# SIDEBAR NAVIGATION
 # ============================================================
 
 pages = {
-    "🏠 Home": "streamlit_app.py",
+    "🏠 Home": None,
     "✨ AI Recommendations": "pages/AI_Recommendations.py",
     "💰 Budget": "pages/Budget.py",
     "🛒 Grocery List": "pages/Grocery_List.py",
@@ -185,10 +184,19 @@ with st.sidebar:
 
         if st.button(
             label,
-            key=f"nav_{target}",
+            key=f"nav_{label}",
             use_container_width=True,
         ):
-            st.switch_page(target)
+
+            # Home is already the current page.
+            # Do not use st.switch_page() for it.
+            if target is None:
+                st.rerun()
+
+            # All other pages use their actual page file.
+            else:
+                st.switch_page(target)
+
 
 # ============================================================
 # HEADER
@@ -213,6 +221,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 # ============================================================
 # FEATURE CARDS
@@ -265,6 +274,7 @@ with col3:
         unsafe_allow_html=True,
     )
 
+
 # ============================================================
 # GET STARTED
 # ============================================================
@@ -278,6 +288,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 # ============================================================
 # QUICK ACTIONS
@@ -309,6 +320,7 @@ with col3:
     ):
         st.switch_page("pages/Recipe_Details.py")
 
+
 # ============================================================
 # FOOTER
 # ============================================================
@@ -322,4 +334,3 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
